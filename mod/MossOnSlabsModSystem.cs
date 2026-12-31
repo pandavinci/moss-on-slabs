@@ -34,7 +34,7 @@ public class MossOnSlabsModSystem : ModSystem
         // The blocks are only complete when the world has loaded, so measure them then.
         api.Event.BlockTexturesLoaded += () => LowerMossPatch.MeasureHalfBlocks(api);
 
-        // A prefix is a method of ours that runs directly before the game's own method.
+        // A prefix is an extra method that runs directly before the game's own method.
         harmony = new Harmony(HarmonyId);
         MethodInfo prefix = AccessTools.Method(typeof(LowerMossPatch), nameof(LowerMossPatch.BeforeDrawing));
         harmony.Patch(drawMethod, prefix: new HarmonyMethod(prefix));
@@ -42,7 +42,7 @@ public class MossOnSlabsModSystem : ModSystem
 
     public override void Dispose()
     {
-        // Undo our change when the player leaves the world.
+        // Undo the change when the player leaves the world.
         harmony?.UnpatchAll(HarmonyId);
         LowerMossPatch.ForgetHalfBlocks();
     }
@@ -63,10 +63,10 @@ public static class LowerMossPatch
     private static float[] missingHeightByBlockId = Array.Empty<float>();
 
     // Reads the list of blocks around the current one. The game keeps that field to itself,
-    // so we need Harmony's help to read it.
+    // so reading it needs Harmony's help.
     private static AccessTools.FieldRef<ChunkTesselator, Block[]>? getNearbyBlocks;
 
-    /// <summary>Checks that everything we use exists in this game version.</summary>
+    /// <summary>Checks that everything needed exists in this game version.</summary>
     public static bool FindGameFields()
     {
         string[] neededFields = { "tct", "extIndex3d", "finalY", "drawFaceFlags" };

@@ -2,18 +2,18 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <!-- Lets us write "Block?" for "a block or nothing". -->
+    <!-- Allows "Block?" for "a block or nothing". -->
     <Nullable>annotations</Nullable>
     <AssemblyName>MossOnSlabs</AssemblyName>
     <RootNamespace>MossOnSlabs</RootNamespace>
-    <!-- Folder with the game's own files, from the environment variable VINTAGE_STORY. We only read from it. -->
+    <!-- Folder with the game's own files, from the environment variable VINTAGE_STORY. The build only reads from it. -->
     <GameFolder>$(VINTAGE_STORY)</GameFolder>
     <!-- Put the finished DLL straight into bin/Release, without a net10.0 folder. -->
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Private=false means: do not copy the game's DLLs into our mod. -->
+    <!-- Private=false means: do not copy the game's DLLs into the mod. -->
     <Reference Include="VintagestoryAPI">
       <HintPath>$(GameFolder)/VintagestoryAPI.dll</HintPath>
       <Private>false</Private>
