@@ -16,7 +16,7 @@ If a new game version draws moss differently, the mod writes a warning to the cl
 
 ## Reporting a problem
 
-Open an issue in this repository, or write a comment on the page of the mod. Tell us what happened and what you expected. The rest helps us to find it, so add what you can:
+Open an issue in this repository, or write a comment on the page of the mod. Tell me what happened and what you expected. The rest helps me to find it, so add what you can:
 
 - **A screenshot.** This mod only changes how moss is drawn, so a picture often says the most.
 - **Versions:** of the game and of Moss On Slabs.
