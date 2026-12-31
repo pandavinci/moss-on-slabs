@@ -23,13 +23,13 @@ Since version 0.1.2, the game should keep the mod active on a server that does n
 
 ## Checking the download
 
-**SHA-256 of `mossonslabs-0.1.1.zip`:**
+**SHA-256 of `mossonslabs-0.1.2.zip`:**
 
 ```
-e2b0e10368a5592ac4d49c4186e319e81830be940c6c951310eca198cf638ed4
+66b0711ee6257c57d53709c1d263abe50006cb61c20ac2da20db47f82e5ea30f
 ```
 
-To check that your file is the original, compare this with the output of `sha256sum mossonslabs-0.1.1.zip` on Linux, or `Get-FileHash mossonslabs-0.1.1.zip` in Windows PowerShell. Upper and lower case don't matter.
+To check that your file is the original, compare this with the output of `sha256sum mossonslabs-0.1.2.zip` on Linux, or `Get-FileHash mossonslabs-0.1.2.zip` in Windows PowerShell. Upper and lower case don't matter.
 
 ## Reporting a problem
 
@@ -55,7 +55,7 @@ zip -j mossonslabs-0.1.2.zip mod/modinfo.json mod/bin/Release/MossOnSlabs.dll LI
 
 The mod has been tested in the game and currently shows no warnings.
 
-The automated tests of Wildwood also start a real server with this mod. For that I use [Atlas](https://github.com/Pixnop/Atlas), a test framework that has nothing to do with the mod Atlas Worlds. Atlas can't test what the game draws, so I check the moss itself in the game.
+Server start tested with [Atlas](https://github.com/Pixnop/Atlas).
 
 ## Licence
 
