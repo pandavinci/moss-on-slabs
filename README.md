@@ -14,6 +14,16 @@ The server and all players need the mod. Only the players' side draws, but the s
 
 If a new game version draws moss differently, the mod writes a warning to the client log and does nothing.
 
+## Checking the download
+
+**SHA-256 of `mossonslabs-0.1.1.zip`:**
+
+```
+e2b0e10368a5592ac4d49c4186e319e81830be940c6c951310eca198cf638ed4
+```
+
+To check that your file is the original, compare this with the output of `sha256sum mossonslabs-0.1.1.zip` on Linux, or `Get-FileHash mossonslabs-0.1.1.zip` in Windows PowerShell. Upper and lower case don't matter.
+
 ## Reporting a problem
 
 Open an issue in this repository, or write a comment on the page of the mod. Tell me what happened and what you expected. The rest helps me to find it, so add what you can:
