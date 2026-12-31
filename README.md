@@ -31,7 +31,7 @@ Open an issue in this repository, or write a comment on the page of the mod. Tel
 
 ```
 VINTAGE_STORY=/path/to/game dotnet build mod -c Release
-zip -j mossonslabs-0.1.0.zip mod/modinfo.json mod/bin/Release/MossOnSlabs.dll LICENSE
+zip -j mossonslabs-0.1.1.zip mod/modinfo.json mod/bin/Release/MossOnSlabs.dll LICENSE
 ```
 
 ## Testing
