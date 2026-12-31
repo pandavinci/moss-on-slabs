@@ -10,9 +10,16 @@ The game draws moss as a flat layer at the height of a full block. The mod Place
 
 Shortly before the game draws a thin layer such as moss, this mod checks the block below it. If that is a half block, the layer is lowered by the missing height. No blocks and no saved data are changed, so the mod can be removed at any time. The moss then floats again.
 
-The server and all players need the mod. Only the players' side draws, but the server must know that the mod is there: Wildwood 0.3.0 only puts moss on half blocks if it finds this mod. Moss already missing on old land does not appear later.
-
 If a new game version draws moss differently, the mod writes a warning to the client log and does nothing.
+
+## Who needs it
+
+- **Without Wildwood:** only you. The mod changes what you see, so you can use it alone on a server that has Terrain Slabs.
+- **With Wildwood:** the server and all players. Wildwood only puts moss on half blocks if the server has this mod. Land that already exists does not get the missing moss later.
+
+If the server has the mod, every player needs it to join.
+
+Since version 0.1.2, the game should keep the mod active on a server that does not have it. I have only checked this in the game's code. I have not tried to join such a server yet.
 
 ## Checking the download
 
@@ -41,7 +48,7 @@ Open an issue in this repository, or write a comment on the page of the mod. Tel
 
 ```
 VINTAGE_STORY=/path/to/game dotnet build mod -c Release
-zip -j mossonslabs-0.1.1.zip mod/modinfo.json mod/bin/Release/MossOnSlabs.dll LICENSE
+zip -j mossonslabs-0.1.2.zip mod/modinfo.json mod/bin/Release/MossOnSlabs.dll LICENSE
 ```
 
 ## Testing

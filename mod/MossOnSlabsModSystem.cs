@@ -11,8 +11,8 @@ namespace MossOnSlabs;
 /// <summary>
 /// The game draws moss on top of a block at the height of a full block. On a half block it then
 /// floats half a block too high. This mod lowers it, just before it is drawn.
-/// Only the client draws. The server needs the mod too, so that world generators such as Wildwood
-/// can see that moss on half blocks is fine.
+/// Only the client draws, so a player can use the mod alone. On a server it does nothing itself, but world
+/// generators such as Wildwood see that moss on half blocks is fine.
 /// </summary>
 public class MossOnSlabsModSystem : ModSystem
 {
