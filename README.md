@@ -55,6 +55,8 @@ zip -j mossonslabs-0.1.2.zip mod/modinfo.json mod/bin/Release/MossOnSlabs.dll LI
 
 The mod has been tested in the game and currently shows no warnings.
 
+The automated tests of Wildwood also start a real server with this mod. For that I use [Atlas](https://github.com/Pixnop/Atlas), a test framework that has nothing to do with the mod Atlas Worlds. Atlas can't test what the game draws, so I check the moss itself in the game.
+
 ## Licence
 
 Copyright (C) 2026 maneater_buddha
