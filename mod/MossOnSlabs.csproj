@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Lets us write "Block?" for "a block or nothing". -->
+    <Nullable>annotations</Nullable>
+    <AssemblyName>MossOnSlabs</AssemblyName>
+    <RootNamespace>MossOnSlabs</RootNamespace>
+    <!-- Folder with the game's own files, from the environment variable VINTAGE_STORY. We only read from it. -->
+    <GameFolder>$(VINTAGE_STORY)</GameFolder>
+    <!-- Put the finished DLL straight into bin/Release, without a net10.0 folder. -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Private=false means: do not copy the game's DLLs into our mod. -->
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(GameFolder)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Contains the code that draws the world. -->
+    <Reference Include="VintagestoryLib">
+      <HintPath>$(GameFolder)/VintagestoryLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Harmony changes methods of the game while it runs. It comes with the game. -->
+    <Reference Include="0Harmony">
+      <HintPath>$(GameFolder)/Lib/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- One clear message instead of hundreds of errors about missing types. -->
+  <Target Name="CheckGameFolder" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GameFolder)/VintagestoryAPI.dll')" Text="Set the environment variable VINTAGE_STORY to the folder of the game, the one with VintagestoryAPI.dll. It is now '$(GameFolder)'." />
+  </Target>
+
+</Project>

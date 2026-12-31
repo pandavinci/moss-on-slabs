@@ -1,0 +1,15 @@
+{
+  "type": "code",
+  "modid": "mossonslabs",
+  "name": "Moss On Slabs",
+  "description": "Moss and other thin layers lie directly on the half blocks of Terrain Slabs, and no longer float above them.",
+  "authors": ["maneater_buddha"],
+  "version": "0.1.0",
+  "side": "Universal",
+  "requiredOnClient": true,
+  "requiredOnServer": true,
+  "dependencies": {
+    "game": "1.22.0",
+    "terrainslabs": ""
+  }
+}
